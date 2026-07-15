@@ -111,8 +111,7 @@ createConfig <- function(obj, meta.to.include = NA, legendCols = 4,
       if(nLevels >= 2){
         tmpConf$fID = paste0(levels(objMeta[[iMeta]]), collapse = "|")
         tmpConf$fUI = tmpConf$fID
-        tmpConf$fCL = paste0(colorRampPalette(brewer.pal(12, "Paired"))(nLevels), 
-                             collapse = "|")
+        tmpConf$fCL = paste0(scPalette(nLevels), collapse = "|")
         tmpConf$fRow = ceiling(nLevels / legendCols)
         tmpConf$grp = TRUE
       } else if(nLevels == 1){
