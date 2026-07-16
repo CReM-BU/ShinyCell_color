@@ -24,6 +24,9 @@
 #'   legends of categorical metadata
 #' @param maxLevels maximum number of levels allowed for categorical metadata.
 #'   Metadata with nlevels > maxLevels will be discarded automatically
+#' @param palette qualitative colour palette used for categorical metadata,
+#'   passed to \code{\link{scPalette}}. One of \code{"tableau"} (default),
+#'   \code{"brewer"}, \code{"ggplot2"} or \code{"rainbow"}.
 #'
 #' @return shinycell config data.table
 #'
@@ -36,7 +39,9 @@
 #'
 #' @export
 createConfig <- function(obj, meta.to.include = NA, legendCols = 4,
-                         maxLevels = 50){
+                         maxLevels = 50,
+                         palette = c("tableau", "brewer", "ggplot2", "rainbow")){
+  palette = match.arg(palette)
   # Extract corresponding metadata
   drExist = TRUE
   if(class(obj)[1] == "Seurat"){
@@ -111,7 +116,7 @@ createConfig <- function(obj, meta.to.include = NA, legendCols = 4,
       if(nLevels >= 2){
         tmpConf$fID = paste0(levels(objMeta[[iMeta]]), collapse = "|")
         tmpConf$fUI = tmpConf$fID
-        tmpConf$fCL = paste0(scPalette(nLevels), collapse = "|")
+        tmpConf$fCL = paste0(scPalette(nLevels, palette = palette), collapse = "|")
         tmpConf$fRow = ceiling(nLevels / legendCols)
         tmpConf$grp = TRUE
       } else if(nLevels == 1){
