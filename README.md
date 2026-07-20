@@ -23,15 +23,42 @@ remotes::install_github("CReM-BU/ShinyCell_color")
 
 ## Colour palettes
 
-Pass one of `"tableau"` (default), `"brewer"`, `"ggplot2"` or `"rainbow"`:
+Pass one of `"tableau"` (default), `"brewer"`, `"ggplot2"`, `"rainbow"`, or `"ShinyCell"`
+(the last reproduces the original ShinyCell colours, for anyone who wants to keep them):
 
 ![Colour palette options](man/figures/palettes.png)
 
 ```r
 scConf <- createConfig(seu, palette = "tableau")    # choose at build time
-
-recolourConfig("path/to/app", palette = "rainbow")  # recolour an existing app
 ```
+
+## Recolouring an existing app (`recolourConfig`)
+
+`recolourConfig()` restyles an **already-built** app without rebuilding it. It rewrites only
+the colour column of the config (`sc1conf.rds`) — the expression data, metadata, `ui.R`, and
+`server.R` are left untouched, because the app reads its categorical colours from the config
+at run time.
+
+```r
+# Recolour an app in place (writes sc1conf.rds.bak first, then overwrites)
+recolourConfig("path/to/app", palette = "tableau")
+
+# Safer: write to a copy instead of overwriting
+recolourConfig("path/to/app/sc1conf.rds", palette = "rainbow",
+               out.path = "path/to/app/sc1conf_rainbow.rds")
+
+# Only recolour selected variables
+recolourConfig("path/to/app", palette = "brewer",
+               meta.to.mod = c("seurat_clusters", "Phase"))
+
+# Revert to the original ShinyCell colours
+recolourConfig("path/to/app", palette = "ShinyCell")
+```
+
+`x` may be an app directory (it looks for `<shiny.prefix>conf.rds`, default prefix `sc1`), a
+path to a `*conf.rds` file, or a config `data.table` (in which case the recoloured config is
+returned and nothing is written). Restart the app to see the new colours. To undo an
+in-place change, restore the `sc1conf.rds.bak` backup.
 
 Everything else works exactly as in upstream ShinyCell (`createConfig()` → `makeShinyApp()`);
 see the [original repository](https://github.com/SGDDNB/ShinyCell) for the full guide.

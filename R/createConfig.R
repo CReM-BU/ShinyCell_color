@@ -26,7 +26,8 @@
 #'   Metadata with nlevels > maxLevels will be discarded automatically
 #' @param palette qualitative colour palette used for categorical metadata,
 #'   passed to \code{\link{scPalette}}. One of \code{"tableau"} (default),
-#'   \code{"brewer"}, \code{"ggplot2"} or \code{"rainbow"}.
+#'   \code{"brewer"}, \code{"ggplot2"}, \code{"rainbow"} or \code{"ShinyCell"}
+#'   (the latter reproduces the original ShinyCell colours).
 #'
 #' @return shinycell config data.table
 #'
@@ -40,7 +41,8 @@
 #' @export
 createConfig <- function(obj, meta.to.include = NA, legendCols = 4,
                          maxLevels = 50,
-                         palette = c("tableau", "brewer", "ggplot2", "rainbow")){
+                         palette = c("tableau", "brewer", "ggplot2", "rainbow",
+                                     "ShinyCell")){
   palette = match.arg(palette)
   # Extract corresponding metadata
   drExist = TRUE

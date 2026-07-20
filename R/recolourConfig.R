@@ -24,8 +24,8 @@
 #'       (e.g. \code{"myApp"} -> \code{"myApp/sc1conf.rds"}).}
 #'   }
 #' @param palette qualitative palette passed to \code{\link{scPalette}}. One of
-#'   \code{"tableau"} (default), \code{"brewer"}, \code{"ggplot2"} or
-#'   \code{"rainbow"}.
+#'   \code{"tableau"} (default), \code{"brewer"}, \code{"ggplot2"},
+#'   \code{"rainbow"} or \code{"ShinyCell"} (original ShinyCell colours).
 #' @param meta.to.mod optional character vector restricting which metadata are
 #'   recoloured. Entries may be actual column names (\code{ID}) or display names
 #'   (\code{UI}). Default \code{NULL} recolours every categorical metadata.
@@ -64,7 +64,8 @@ recolourConfig <- function(x, palette = "tableau", meta.to.mod = NULL,
                            shiny.prefix = "sc1", out.path = NULL,
                            backup = TRUE){
   # Validate palette up front (single source of truth is scPalette / match.arg)
-  palette = match.arg(palette, c("tableau", "brewer", "ggplot2", "rainbow"))
+  palette = match.arg(palette, c("tableau", "brewer", "ggplot2", "rainbow",
+                                 "ShinyCell"))
 
   # --- Resolve input to a config data.table (+ remember where to write) ---
   inPath = NULL

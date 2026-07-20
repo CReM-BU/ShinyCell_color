@@ -12,9 +12,8 @@
 #'   \item{it is \emph{prefix-stable} - adding one more level appends a new
 #'     colour instead of recolouring the existing levels.}
 #' }
-#' The \code{"ggplot2"} option reproduces ggplot2's default evenly-spaced hues
-#' (\code{scales::hue_pal}); it is not prefix-stable (every \code{n} re-spaces
-#' the whole colour wheel).
+#' The \code{"ggplot2"} and \code{"ShinyCell"} options are not prefix-stable
+#' (every \code{n} recomputes all colours).
 #'
 #' @param n number of colours (levels) required. Must be >= 1.
 #' @param palette which qualitative palette to use. One of:
@@ -29,6 +28,9 @@
 #'       Prefix-stable.
 #'     \item{\code{"ggplot2"}}: ggplot2's default \code{scales::hue_pal} hues.
 #'       Not prefix-stable.
+#'     \item{\code{"ShinyCell"}}: the original ShinyCell behaviour,
+#'       \code{colorRampPalette(brewer.pal(12, "Paired"))(n)}, provided to
+#'       preserve the exact original colours. Not prefix-stable.
 #'   }
 #'
 #' @return character vector of \code{n} hex colours
@@ -40,13 +42,19 @@
 #' scPalette(5, palette = "brewer")
 #'
 #' @export
-scPalette <- function(n, palette = c("tableau", "brewer", "ggplot2", "rainbow")){
+scPalette <- function(n, palette = c("tableau", "brewer", "ggplot2", "rainbow",
+                                     "ShinyCell")){
   palette = match.arg(palette)
   if(n < 1){stop("scPalette requires n >= 1")}
 
   # ggplot2 default: evenly spaced hues, handles any n directly (not prefix-based)
   if(palette == "ggplot2"){
     return(scales::hue_pal()(n))
+  }
+
+  # Original ShinyCell behaviour: interpolate brewer "Paired" first<->last.
+  if(palette == "ShinyCell"){
+    return(grDevices::colorRampPalette(RColorBrewer::brewer.pal(12, "Paired"))(n))
   }
 
   pool = switch(palette,
